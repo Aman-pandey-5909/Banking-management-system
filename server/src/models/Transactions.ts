@@ -30,4 +30,6 @@ const transactionSchema = new mongoose.Schema({
     timestamps: true
 })
 
+transactionSchema.index({to: 1, from: 1, createdAt: -1})
+
 export default mongoose.model("Transactions", transactionSchema)
