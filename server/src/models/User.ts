@@ -24,4 +24,6 @@ const userSchema = new mongoose.Schema({
     timestamps: true
 })
 
+userSchema.index({email: 1, createdAt: -1}, {unique: true})
+
 export default mongoose.model("User", userSchema);
